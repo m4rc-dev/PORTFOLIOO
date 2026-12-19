@@ -1,0 +1,567 @@
+.board {
+  position: relative;
+  aspect-ratio: 1.1;
+  container-type: inline-size;
+  isolation: isolate;
+}
+.board .piece {
+  position: absolute;
+  user-select: none;
+  touch-action: none;
+  cursor: grab;
+  white-space: nowrap;
+  rotate: var(--angle, 0deg);
+  color: #fff;
+  font:
+    900 4cqw/1 var(--font-inter),
+    sans-serif;
+  letter-spacing: -0.055em;
+  filter: drop-shadow(0 0.8cqw 0.65cqw #0003);
+  transition:
+    scale 0.32s cubic-bezier(0.2, 2, 0.35, 1),
+    rotate 0.32s,
+    filter 0.25s;
+}
+.piece .decal {
+  display: block;
+  pointer-events: none;
+}
+.piece :is(small, em) {
+  display: block;
+  font-style: normal;
+}
+.piece:focus-visible {
+  outline: 2px dashed #8c7bff;
+  outline-offset: 6px;
+}
+.board .piece:is(:focus-visible, :active) {
+  scale: 1.08;
+  rotate: 3deg;
+  filter: drop-shadow(0 2cqw 1cqw #0005);
+}
+.board .piece:active {
+  cursor: grabbing;
+}
+@media (hover: hover) {
+  .board .piece:hover {
+    scale: 1.08;
+    rotate: 2deg;
+    filter: drop-shadow(0 1.5cqw 0.9cqw #0005);
+  }
+}
+
+.board .typescript {
+  left: 2%;
+  top: 10%;
+  --angle: -10deg;
+  perspective: 100cqw;
+}
+.flip-card {
+  display: grid;
+  transform-style: preserve-3d;
+}
+.flip-card > span {
+  grid-area: 1/1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.2cqw;
+  width: 32cqw;
+  height: 11cqw;
+  color: #153864;
+  background: #e8f4ff;
+  border: 0.6cqw solid white;
+  box-shadow: 0 0.7cqw #69a2e3;
+  border-radius: 3cqw;
+  font-size: 3.7cqw;
+  backface-visibility: hidden;
+}
+.flip-card img {
+  width: 6cqw;
+  height: 6cqw;
+}
+.flip-card .flip-back {
+  transform: rotateY(180deg);
+  background: #2462ae;
+  color: white;
+  font: 700 2.3cqw monospace;
+  letter-spacing: -0.05em;
+}
+.typescript[aria-pressed="true"] .flip-card {
+  transform: rotateY(180deg);
+}
+.board .role {
+  left: 40%;
+  top: 6%;
+  --angle: 6deg;
+  font-size: 4.2cqw;
+}
+.role .decal {
+  padding: 1.8cqw 3cqw 1.8cqw 7cqw;
+  background: linear-gradient(130deg, #7244e6, #8854f4);
+  color: #fff8db;
+  text-shadow: 0 0.32cqw #4219aa;
+  border: 0.6cqw solid #efe5ff;
+  border-radius: 3cqw;
+  box-shadow: inset 0 -0.65cqw #44288c55;
+}
+.role b {
+  position: absolute;
+  left: -3cqw;
+  top: 2.6cqw;
+  background: #f0eaff;
+  color: #37206e;
+  padding: 1.6cqw 1cqw;
+  border-radius: 1.8cqw;
+  rotate: -17deg;
+  font: bold 3.1cqw/1.2 monospace;
+  letter-spacing: -0.08em;
+  box-shadow: 0 0.45cqw #c5b7ec;
+}
+.board .heart {
+  left: 81%;
+  top: 2%;
+  --angle: 14deg;
+  color: #ff3980;
+  width: 14cqw;
+}
+.heart svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.heart-bit {
+  position: absolute;
+  left: 38%;
+  top: 27%;
+  font-size: 4cqw;
+  color: #ff5798;
+  -webkit-text-stroke: 0;
+  pointer-events: none;
+}
+.board .name {
+  left: 12%;
+  top: 35%;
+  --angle: -7deg;
+  width: 63cqw;
+  color: #ff6ecc;
+}
+.name .decal svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+.name .decal text {
+  font:
+    900 146px var(--font-inter),
+    sans-serif;
+  letter-spacing: -0.055em;
+}
+.board .sun {
+  left: 1%;
+  top: 39%;
+  color: #ffda31;
+  font-size: 10cqw;
+  -webkit-text-stroke: 0.45cqw #ff8c00;
+}
+.board .ticket {
+  left: 77%;
+  top: 28%;
+  --angle: 9deg;
+  color: #ef0816;
+  font-size: 4.2cqw;
+  line-height: 0.94;
+}
+.ticket strong {
+  display: block;
+  font-size: 3.65cqw;
+  font-weight: 900;
+  line-height: 1.1;
+}
+.ticket .decal {
+  background: #fff184;
+  border: 0.45cqw solid #fff8bb;
+  padding: 1.8cqw 2.3cqw 1cqw;
+  box-shadow: 0 0.6cqw #edbf32;
+}
+.ticket small,
+.seal small,
+.city small {
+  font-size: 1.65cqw;
+  letter-spacing: 0.05em;
+  margin: 0.6cqw 0;
+}
+.ticket i {
+  display: block;
+  height: 3.5cqw;
+  margin-top: 1.4cqw;
+  border-top: 0.4cqw dashed #a9572c;
+  background: repeating-linear-gradient(
+    90deg,
+    #992e22 0 0.26cqw,
+    transparent 0.26cqw 0.68cqw
+  );
+  background-clip: content-box;
+  padding-top: 0.6cqw;
+}
+.board .seal {
+  left: 5%;
+  top: 65%;
+  --angle: -12deg;
+  font-size: 8cqw;
+  color: #fcffa5;
+}
+.seal .decal,
+.city .decal {
+  position: relative;
+  display: grid;
+  place-items: center;
+  corner-shape: round;
+  border-radius: 50%;
+  width: 22cqw;
+  aspect-ratio: 1;
+  background: #00a64b;
+  border: 0.65cqw solid #fcffa5;
+}
+.seal .decal {
+  isolation: isolate;
+  background: transparent;
+  border: 0;
+}
+.seal .decal::before,
+.seal .decal::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(
+    50% 0%,
+    58.6% 6.8%,
+    69.1% 3.8%,
+    74.4% 13.4%,
+    85.4% 14.6%,
+    86.6% 25.6%,
+    96.2% 30.9%,
+    93.2% 41.4%,
+    100% 50%,
+    93.2% 58.6%,
+    96.2% 69.1%,
+    86.6% 74.4%,
+    85.4% 85.4%,
+    74.4% 86.6%,
+    69.1% 96.2%,
+    58.6% 93.2%,
+    50% 100%,
+    41.4% 93.2%,
+    30.9% 96.2%,
+    25.6% 86.6%,
+    14.6% 85.4%,
+    13.4% 74.4%,
+    3.8% 69.1%,
+    6.8% 58.6%,
+    0% 50%,
+    6.8% 41.4%,
+    3.8% 30.9%,
+    13.4% 25.6%,
+    14.6% 14.6%,
+    25.6% 13.4%,
+    30.9% 3.8%,
+    41.4% 6.8%
+  );
+  background: currentColor;
+  z-index: -1;
+}
+.seal .decal::after {
+  inset: 0.75cqw;
+  background: #00a64b;
+}
+.city .decal:before {
+  content: "";
+  position: absolute;
+  inset: 0.8cqw;
+  border: 0.55cqw dashed currentColor;
+  corner-shape: round;
+  border-radius: 50%;
+}
+.seal small {
+  font-size: 1.55cqw;
+  letter-spacing: 0;
+}
+.board .tech {
+  left: 41%;
+  top: 59%;
+  --angle: -5deg;
+  font-size: 3.1cqw;
+  color: #102e36;
+}
+.tech .decal {
+  padding: 1.2cqw 2.4cqw;
+  border-radius: 50px;
+  corner-shape: round;
+  border: 0.53cqw solid #e1fff8;
+  background: #74efda;
+}
+
+.github .decal > span {
+  display: flex;
+  align-items: center;
+  gap: 0.8cqw;
+}
+.board .terminal {
+  left: 31%;
+  top: 73%;
+  --angle: 4deg;
+  font: 600 2.39cqw/1.42 monospace;
+  letter-spacing: 0;
+  text-align: left;
+}
+.terminal .decal {
+  background: #292b36;
+  border: 0.55cqw solid #d8dae4;
+  border-radius: 1.8cqw;
+  padding: 0.6cqw 1.6cqw 1cqw;
+  color: #fafaff;
+}
+.terminal b {
+  display: block;
+  font-size: 1.6cqw;
+  color: #ff95c4;
+  letter-spacing: 0.2em;
+}
+.terminal em:last-child {
+  color: #b9f675;
+}
+.board .city {
+  left: 75%;
+  top: 73%;
+  --angle: 12deg;
+  font-size: 6cqw;
+  color: #291b36;
+}
+.city .decal {
+  background: #ff9010;
+  border-color: #ffe7bf;
+  width: 20cqw;
+}
+
+.board .github {
+  left: 6%;
+  top: 91%;
+  --angle: -6deg;
+  color: #21142b;
+  font-size: 2.7cqw;
+}
+.github .decal {
+  padding: 0.8cqw 1.4cqw;
+  border-radius: 1.4cqw;
+  background: #e0cdff;
+  box-shadow: 0 0.65cqw #9670d2;
+}
+.github img {
+  width: 4cqw;
+  height: 4cqw;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .flip-card {
+    transition: transform 0.58s cubic-bezier(0.25, 0.75, 0.3, 1.2);
+  }
+  .terminal em:nth-of-type(1) {
+    width: fit-content;
+    animation: type-command-0 7s steps(11) infinite;
+  }
+  @keyframes type-command-0 {
+    0% {
+      clip-path: inset(0 100% 0 0);
+    }
+    13%,
+    100% {
+      clip-path: inset(0);
+    }
+  }
+  .terminal em:nth-of-type(2) {
+    width: fit-content;
+    animation: type-command-1 7s steps(24) infinite;
+  }
+  @keyframes type-command-1 {
+    0%,
+    14% {
+      clip-path: inset(0 100% 0 0);
+    }
+    36%,
+    100% {
+      clip-path: inset(0);
+    }
+  }
+  .terminal em:nth-of-type(3) {
+    width: fit-content;
+    animation: type-command-2 7s steps(10) infinite;
+  }
+  @keyframes type-command-2 {
+    0%,
+    37% {
+      clip-path: inset(0 100% 0 0);
+    }
+    50%,
+    100% {
+      clip-path: inset(0);
+    }
+  }
+  .terminal em:nth-of-type(4) {
+    width: fit-content;
+    animation: type-command-3 7s steps(1) infinite;
+  }
+  @keyframes type-command-3 {
+    0%,
+    51% {
+      clip-path: inset(0 100% 0 0);
+    }
+    56%,
+    100% {
+      clip-path: inset(0);
+    }
+  }
+}
+.board .spark {
+  left: 92%;
+  top: 60%;
+  font-size: 4.4cqw;
+  color: #d38aff;
+}
+.sticker-caption {
+  font: 12px monospace;
+  margin-top: 12px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .board .piece {
+    animation:
+      sticker-in 0.55s cubic-bezier(0.18, 1.6, 0.36, 1) backwards,
+      sticker-float var(--drift, 5s) ease-in-out infinite;
+  }
+  .board .piece:nth-child(3n) {
+    --drift: 4.3s;
+  }
+  .board .piece:nth-child(3n + 1) {
+    --drift: 5.7s;
+  }
+  .board .piece:is(:hover, :focus-visible, :active) {
+    animation-play-state: running, paused;
+  }
+  @keyframes sticker-float {
+    0%,
+    100% {
+      translate: 0 0.7cqw;
+    }
+    50% {
+      translate: 0 -0.7cqw;
+    }
+  }
+  .seal .decal::before,
+  .seal .decal::after,
+  .city .decal:before {
+    animation: orbit 22s linear infinite;
+  }
+  .heart .decal {
+    animation: pulse-heart 3s ease-in-out infinite;
+  }
+  .sun .decal,
+  .spark .decal {
+    animation: twinkle 3.5s ease-in-out infinite alternate;
+  }
+  .spark .decal {
+    animation-delay: -2s;
+  }
+  .role b {
+    animation: rock 3s ease-in-out infinite alternate;
+  }
+  .role .wink-eye {
+    display: inline-block;
+    transform-origin: 50% 52%;
+    animation: sticker-wink 4.2s ease-in-out infinite;
+  }
+  @keyframes sticker-wink {
+    0%,
+    36%,
+    45%,
+    100% {
+      transform: scale(1);
+    }
+    38%,
+    42% {
+      transform: scale(1.15, 0.23);
+    }
+  }
+  .ticket strong {
+    animation: flow-step 3s ease-in-out infinite;
+  }
+  .ticket strong:nth-of-type(2) {
+    animation-delay: 1s;
+  }
+  .ticket strong:nth-of-type(3) {
+    animation-delay: 2s;
+  }
+  @keyframes flow-step {
+    0%,
+    33%,
+    100% {
+      scale: 1;
+    }
+    15% {
+      scale: 1.09;
+      color: #661033;
+    }
+  }
+  .ticket:hover i {
+    animation: scan 0.55s linear infinite;
+  }
+  @keyframes sticker-in {
+    from {
+      opacity: 0;
+      scale: 0.4;
+      rotate: -23deg;
+      transform: translateY(3cqw);
+    }
+  }
+  @keyframes orbit {
+    to {
+      rotate: 360deg;
+    }
+  }
+  @keyframes pulse-heart {
+    0%,
+    24%,
+    100% {
+      scale: 1;
+    }
+    7%,
+    17% {
+      scale: 1.12;
+    }
+    12% {
+      scale: 0.96;
+    }
+  }
+  @keyframes rock {
+    to {
+      transform: translateY(-0.55cqw) rotate(4deg);
+    }
+  }
+  @keyframes twinkle {
+    from {
+      scale: 0.8;
+      rotate: -30deg;
+    }
+    to {
+      scale: 1.12;
+      rotate: 60deg;
+    }
+  }
+  @keyframes scan {
+    to {
+      background-position: 2.04cqw;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .board .piece {
+    transition: none;
+  }
+}

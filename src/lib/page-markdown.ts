@@ -192,9 +192,9 @@ export async function buildPageMarkdown(path: string, site?: URL | null) {
       siteConfig.name,
       `> ${siteConfig.description}
 
-${siteConfig.name} is a product engineer building AI-native interfaces, product systems, and developer tools.
+${siteConfig.name} is a full-stack developer building web apps and developer tools.
 
-Based in ${siteConfig.location.city}, ${siteConfig.location.country}. Current role: ${siteConfig.currentRole.title} at ${siteConfig.currentRole.company}.
+Based in ${siteConfig.location.city}, ${siteConfig.location.country}.
 
 ## Projects
 

@@ -2,11 +2,15 @@ import type { ReactNode } from "react";
 import { notFound } from "next/navigation";
 import DocumentLayout from "../../layouts/document-layout";
 import { isLocale } from "../../i18n";
-import { documentMetadata, documentViewport } from "../../lib/metadata";
-
-export const metadata = documentMetadata;
-
-export const viewport = documentViewport;
+import { siteConfig } from "../../lib/seo";
+export const metadata = {
+  metadataBase: new URL(siteConfig.url),
+  title: "Marcelo Cagara | Full-Stack Developer",
+  description: siteConfig.description,
+  alternates: { canonical: "/" },
+  icons: { icon: "/marcelo.png" },
+  openGraph: { images: ["/marcelo.png"] },
+};
 
 export default async function RootLayout({
   children,

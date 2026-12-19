@@ -1,213 +1,172 @@
-import SiteLink from "../components/site-link";
-import type { ComponentProps } from "../lib/ui";
-import { execSync } from "node:child_process";
-import { getCollection } from "../lib/content";
-import { formatSiteDate } from "../lib/dates";
+import DetailRow from "../components/detail-row";
+import { buildPersonSchema } from "../lib/seo";
+import { Icon, type ComponentProps } from "../lib/ui";
 import Layout from "../layouts/layout";
-import { Image } from "../lib/ui";
-import { Icon } from "../lib/ui";
-import merlin from "../assets/emojis/merlin.webp";
-import jsonVisualiser from "../assets/icons/json-visualiser.png";
-import markdownVisualizer from "../assets/icons/markdown-visualizer.png";
-import IndexList from "../components/index-list";
 import AboutHeadline from "../components/about-headline";
-import GitHubChart from "../components/git-hub-chart";
-import {
-  contactEmail,
-  hostname,
-  roles,
-  siteLinks,
-  talks,
-} from "../data/portfolio";
-import {
-  buildOrganizationSchema,
-  buildPersonSchema,
-  buildProfilePageSchema,
-  buildWebsiteSchema,
-} from "../lib/seo";
-import { getLocale, locales, localizePath, useTranslations } from "../i18n";
-import { getLocalizedCollection } from "../i18n/content";
-export default async function View(props: ComponentProps) {
-  const context = props.context;
-  const locale = getLocale(context.locale);
-  const t = useTranslations(locale);
-  const home = t.home;
-  const projects = (await getLocalizedCollection("projects", locale)).sort(
-    (a, b) => a.data.title.localeCompare(b.data.title),
-  );
-  const posts = (await getLocalizedCollection("posts", locale)).sort(
-    (a, b) => b.data.date.getTime() - a.data.date.getTime(),
-  );
-  const gists = await getCollection("gists");
-  let updated = new Date();
-  try {
-    updated = new Date(execSync("git log -1 --format=%cI").toString().trim());
-  } catch {}
-  const dayMonth = (date: Date) =>
-    formatSiteDate(date, "en-GB", { day: "2-digit", month: "2-digit" });
-  const years = (period: string) => {
-    const [from, to] = period.split(" to ");
-    const start = from!.slice(-4);
-    const end = to === "present" ? home.now : to!.slice(-4);
-    return start === end ? start : `${start} – ${end}`;
-  };
-  const jsonLd = [
-    buildProfilePageSchema(context.site),
-    buildPersonSchema(context.site),
-    buildOrganizationSchema(context.site),
-    buildWebsiteSchema(context.site),
-  ];
+
+import StickerBoard from "../components/sticker-board";
+import { PROJECTS, EXPERIENCE, CERTIFICATIONS, SKILLS } from "../data/marcelo";
+export default function View({ context }: ComponentProps) {
+  const person = buildPersonSchema(context.site);
   return (
-    <>
-      <Layout context={context} jsonLd={jsonLd}>
-        <main className="grid stagger gap-12">
-          <article className="grid min-w-0 gap-8" data-animated-about>
-            <header className="grid gap-4">
-              <p className="text-faint">
-                {home.updated(
-                  formatSiteDate(updated, locales[locale].dateLocale, {
-                    month: "short",
-                    day: "numeric",
-                    year: "numeric",
-                  }),
+    <Layout context={context} jsonLd={person}>
+      <main className="grid stagger gap-12">
+        <article className="grid min-w-0 gap-8" data-animated-about>
+          <header className="grid gap-4">
+            <AboutHeadline context={context} locale="en" />
+          </header>
+          <div>
+            <StickerBoard />
+          </div>
+          <div className="grid gap-4 text-base/7 sm:text-sm/6">
+            <p>
+              I’m a full-stack developer in Cebu City, Philippines. At{" "}
+              <strong>Leuterio Realty &amp; Brokerage</strong>, I built tools
+              that let agents manage event registrations and run raffles on
+              Homes.ph. For PicklePlay, I built interactive maps to help players
+              find courts and dashboards to help owners track bookings and
+              revenue.
+            </p>
+            <p>
+              I also build tools for working with files. One of my favorites is{" "}
+              <a className="chip" href={PROJECTS[0]!.url}>
+                iDontTrustYourServer
+              </a>
+              , which lets you process images and PDFs without uploading them.
+            </p>
+            <p>
+              Find me on{" "}
+              <a className="chip" href="https://github.com/m4rc-dev">
+                GitHub
+              </a>
+              ,{" "}
+              <a
+                className="chip"
+                href="https://www.linkedin.com/in/marcelo-cagara-7813a2430/"
+              >
+                LinkedIn
+              </a>{" "}
+              or{" "}
+              <a className="chip" href="https://facebook.com/marcelo.cagara">
+                Facebook
+              </a>
+              . Read my{" "}
+              <a className="chip" href="/resume.pdf">
+                résumé
+              </a>{" "}
+              or{" "}
+              <a className="chip" href="mailto:marcelo.devxyz@gmail.com">
+                email me
+              </a>
+              .
+            </p>
+          </div>
+        </article>
+        <section>
+          <h2 className="section-title">Projects</h2>
+          <ul className="divide-y divide-border index-list">
+            {PROJECTS.map((p) => (
+              <DetailRow key={p.title} title={p.title} meta={p.category}>
+                <p>{p.description}</p>
+                <p className="text-xs/5 text-faint">{p.stack}</p>
+                {p.url && (
+                  <a
+                    href={p.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-fit text-foreground underline-offset-4 hover:underline"
+                  >
+                    Open {p.title} ↗
+                  </a>
                 )}
-              </p>
-              <AboutHeadline context={context} locale={locale} />
-            </header>
-            <div className="grid gap-4 text-base/7 sm:text-sm/6">
-              <p className="text-pretty">
-                {home.intro[0]}
-                <SiteLink href="https://www.getmerlin.in/chat" className="chip">
-                  <Image src={merlin} alt="" width={40} />
-                  Merlin AI
-                </SiteLink>
-                {home.intro[1]}
-                {t.city}
-                {home.intro[2]}
-              </p>
-              <p className="text-pretty">
-                {home.tools[0]}
-                <SiteLink
-                  href={localizePath("/project/json-visualiser", locale)}
-                  className="chip"
+              </DetailRow>
+            ))}
+          </ul>
+        </section>
+        <section>
+          <h2 className="section-title">Work &amp; education</h2>
+          <ul className="divide-y divide-border index-list">
+            {EXPERIENCE.map((e) => (
+              <DetailRow key={e.product} title={e.product} meta={e.period}>
+                <p className="font-medium text-foreground">
+                  {e.role} · Leuterio Realty &amp; Brokerage
+                </p>
+                <p>{e.description}</p>
+              </DetailRow>
+            ))}
+            <DetailRow title="University of Cebu" meta="2022 – 2026">
+              <p>Bachelor of Science in Information Technology</p>
+            </DetailRow>
+          </ul>
+        </section>
+
+        <section>
+          <h2 className="section-title">Certifications</h2>
+          <ul className="divide-y divide-border index-list">
+            {CERTIFICATIONS.map((c) => (
+              <DetailRow key={c.title} title={c.shortTitle} meta={c.issuer}>
+                {c.title !== c.shortTitle && <p>{c.title}</p>}
+                <p className="text-xs text-faint">Issued {c.issued}</p>
+                <a
+                  className="w-fit text-foreground underline-offset-4 hover:underline"
+                  href={c.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={"View certificate for " + c.title}
                 >
-                  <Image src={jsonVisualiser} alt="" width={40} />
-                  {home.jsonVisualiser}
-                </SiteLink>
-                {home.tools[1]}
-                <SiteLink
-                  href={localizePath("/project/markdown-visualizer", locale)}
-                  className="chip"
-                >
-                  <Image src={markdownVisualizer} alt="" width={40} />
-                  {home.markdownVisualizer}
-                </SiteLink>
-                {home.tools[2]}
-              </p>
-              <p className="text-pretty">
-                {home.next[0]}
-                <SiteLink href={siteLinks.github.href} className="chip">
-                  <Icon name="ri:github-fill" />
-                  GitHub
-                </SiteLink>
-                {home.next[1]}
-                <SiteLink href={siteLinks.linkedin.href} className="chip">
-                  <Icon name="ri:linkedin-box-fill" />
-                  LinkedIn
-                </SiteLink>
-                {home.next[2]}
-                <SiteLink href={siteLinks.x.href} className="chip">
-                  <Icon name="ri:twitter-x-fill" />X
-                </SiteLink>
-                {home.next[3]}
-                <SiteLink href={siteLinks.resume.pdf} className="chip">
-                  <Icon name="ri:file-text-line" />
-                  {home.resume}
-                </SiteLink>
-                {home.next[4]}
-                <SiteLink href="https://cal.com/milind/15min" className="chip">
-                  <Icon name="ri:calendar-line" />
-                  {home.book}
-                </SiteLink>
-                {home.next[5]}
-                <SiteLink href={`mailto:${contactEmail}`} className="chip">
-                  <Icon name="ri:mail-line" />
-                  {home.email}
-                </SiteLink>
-                {home.next[6]}
-              </p>
-            </div>
-          </article>
-
-          <IndexList
-            context={context}
-            title={home.projects}
-            items={projects.map((project) => ({
-              href: localizePath(`/project/${project.id}`, locale),
-              title: project.data.title,
-              meta: hostname(project.data.url),
-            }))}
-          />
-
-          <IndexList
-            context={context}
-            title={home.writing}
-            items={posts.map((post) => ({
-              href: localizePath(`/blog/${post.id}`, locale),
-              title: post.data.title,
-              meta: dayMonth(post.data.date),
-              group: formatSiteDate(post.data.date, "en-US", {
-                year: "numeric",
-              }),
-            }))}
-          />
-
-          <IndexList
-            context={context}
-            title={home.work}
-            items={roles.map((role) => ({
-              href: localizePath("/work", locale),
-              title: t.work.roles[role.company]?.company ?? role.company,
-              meta: years(role.period),
-            }))}
-          />
-
-          <GitHubChart context={context} />
-
-          <IndexList
-            context={context}
-            title={home.talks}
-            items={talks.map((talk) => ({
-              href: talk.href,
-              title: t.talks.items[talk.title]?.title ?? talk.title,
-              meta: talk.date.slice(-4),
-              external: true,
-            }))}
-          />
-
-          <IndexList
-            context={context}
-            title={home.more}
-            items={[
-              {
-                href: localizePath("/gist", locale),
-                title: home.gists,
-                meta: home.snippets(gists.length),
-              },
-              {
-                href: localizePath("/uses", locale),
-                title: home.uses,
-                meta: home.usesMeta,
-              },
-              {
-                href: localizePath("/contact", locale),
-                title: home.contact,
-                meta: home.contactMeta,
-              },
-            ]}
-          />
-        </main>
-      </Layout>
-    </>
+                  View certificate ↗
+                </a>
+              </DetailRow>
+            ))}
+          </ul>
+        </section>
+        <section>
+          <h2 className="section-title">Tech stack</h2>
+          <ul className="divide-y divide-border index-list">
+            {SKILLS.map((group) => (
+              <DetailRow
+                key={group.category}
+                title={group.category}
+                meta={group.skills.length + " skills"}
+              >
+                <ul className="grid grid-cols-2 gap-x-3 gap-y-3 py-1 sm:grid-cols-3">
+                  {group.skills.map((skill) => (
+                    <li
+                      key={skill.name}
+                      className="flex items-center gap-2 leading-5"
+                    >
+                      {skill.icon.startsWith("ri:") ? (
+                        <Icon
+                          name={skill.icon}
+                          className="size-5 shrink-0 text-foreground"
+                        />
+                      ) : (
+                        <img
+                          alt=""
+                          src={"/icons/" + skill.icon + ".svg"}
+                          width={20}
+                          height={20}
+                          className={
+                            [
+                              "Express.js",
+                              "GitHub",
+                              "Next.js",
+                              "LangChain",
+                            ].includes(skill.name)
+                              ? "size-5 shrink-0 object-contain dark:invert"
+                              : "size-5 shrink-0 object-contain"
+                          }
+                        />
+                      )}
+                      <span>{skill.name}</span>
+                    </li>
+                  ))}
+                </ul>
+              </DetailRow>
+            ))}
+          </ul>
+        </section>
+      </main>
+    </Layout>
   );
 }

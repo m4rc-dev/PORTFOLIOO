@@ -1,10 +1,12 @@
 import type { ReactNode } from "react";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import type { ResponsiveImage } from "../../scripts/images";
 import NextImage from "next/image";
-const responsiveImages: Record<string, ResponsiveImage> = JSON.parse(
-  readFileSync(".generated/images.json", "utf8"),
-);
+const responsiveImages: Record<string, ResponsiveImage> = existsSync(
+  ".generated/images.json",
+)
+  ? JSON.parse(readFileSync(".generated/images.json", "utf8"))
+  : {};
 const imagesByOptimizedSrc = new Map(
   Object.values(responsiveImages).map((image) => [image.src, image]),
 );

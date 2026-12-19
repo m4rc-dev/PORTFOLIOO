@@ -1,4 +1,12 @@
 export const inventory = [
+  {
+    file: "detail-row",
+    omitted: "Uses portfolio entries covered by the homepage tests.",
+  },
+  {
+    file: "sticker-board",
+    omitted: "Interactive homepage board covered by the portfolio tests.",
+  },
   { file: "about-headline", group: "about", variants: ["localized-headline"] },
   { file: "about-motion", group: "about", variants: ["interactive-morph"] },
   { file: "analytics", omitted: "Loads real analytics; no isolated provider." },

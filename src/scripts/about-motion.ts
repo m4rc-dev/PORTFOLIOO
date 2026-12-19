@@ -1,5 +1,3 @@
-import { TextMorph } from "torph";
-
 export async function initializeAbout(root: HTMLElement, signal: AbortSignal) {
   await document.fonts.ready;
 
@@ -13,19 +11,66 @@ export async function initializeAbout(root: HTMLElement, signal: AbortSignal) {
   followHeadingHeight();
   const headingObserver = new ResizeObserver(followHeadingHeight);
   headingObserver.observe(heading);
-  const instances: TextMorph[] = [];
-  const morph = (element: HTMLElement) => {
-    const instance = new TextMorph({
-      element,
-      locale: document.documentElement.lang,
-      duration: 550,
-      ease: "cubic-bezier(0.22, 1, 0.36, 1)",
+  const tokens = Array.from(
+    heading.querySelectorAll<HTMLElement>("[data-flow-word]"),
+  );
+  const timing = { duration: 480, easing: "cubic-bezier(.22,1,.36,1)" };
+  const segmenter = new Intl.Segmenter(document.documentElement.lang, {
+    granularity: "grapheme",
+  });
+  function changeWord(button: HTMLButtonElement, value: string) {
+    const text = button.querySelector<HTMLElement>("[data-morph-text]")!;
+    const surface = button.querySelector<HTMLElement>(".morph-surface")!;
+    const oldWidth = surface.getBoundingClientRect().width;
+    const previous = tokens.map((token) => token.getBoundingClientRect());
+    for (const node of [...tokens, surface]) {
+      node.getAnimations().forEach((animation) => animation.cancel());
+    }
+    if (reducedMotion.matches) {
+      text.textContent = value;
+      return;
+    }
+    const letters = Array.from(segmenter.segment(value), ({ segment }) => {
+      const letter = document.createElement("span");
+      letter.style.display = "inline-block";
+      letter.textContent = segment === " " ? "\u00a0" : segment;
+      return letter;
     });
-    instance.update(element.textContent?.trim() ?? "");
-    instances.push(instance);
-    return instance;
-  };
-
+    text.replaceChildren(...letters);
+    // Read the final line breaks together before starting any transforms.
+    const current = tokens.map((token) => token.getBoundingClientRect());
+    const width = surface.getBoundingClientRect().width;
+    tokens.forEach((token, i) => {
+      const x = previous[i]!.left - current[i]!.left;
+      const y = previous[i]!.top - current[i]!.top;
+      if (x || y)
+        token.animate(
+          [
+            { transform: "translate(" + x + "px," + y + "px)" },
+            { transform: "none" },
+          ],
+          timing,
+        );
+    });
+    if (width)
+      surface.animate(
+        [
+          { transform: "scaleX(" + oldWidth / width + ")" },
+          { transform: "none" },
+        ],
+        timing,
+      );
+    letters.forEach((letter, i) => {
+      letter.animate(
+        [
+          { opacity: 0, transform: "translateY(.65em) rotate(6deg)" },
+          { opacity: 1, transform: "translateY(-.09em)", offset: 0.68 },
+          { opacity: 1, transform: "none" },
+        ],
+        { duration: 330, delay: i * 19, easing: "ease-out", fill: "backwards" },
+      );
+    });
+  }
   let visible = false;
   let timer: ReturnType<typeof setInterval> | undefined;
   let turn = 0;
@@ -33,16 +78,14 @@ export async function initializeAbout(root: HTMLElement, signal: AbortSignal) {
     root.querySelectorAll<HTMLButtonElement>("[data-morph-words]"),
   ).map((button) => {
     const values: string[] = JSON.parse(button.dataset.morphWords!);
-    const instance = morph(
-      button.querySelector<HTMLElement>("[data-morph-text]")!,
-    );
     const icons = Array.from(
       button.querySelectorAll<HTMLElement>("[data-morph-icon]"),
     );
     let index = 0;
     const next = () => {
       index = (index + 1) % values.length;
-      instance.update(values[index]!);
+      button.classList.toggle("long-phrase", values[index]!.length > 18);
+      changeWord(button, values[index]!);
       icons.forEach((icon, i) => {
         icon.hidden = i !== index;
       });
@@ -97,7 +140,9 @@ export async function initializeAbout(root: HTMLElement, signal: AbortSignal) {
       clearInterval(timer);
       observer.disconnect();
       headingObserver.disconnect();
-      instances.forEach((instance) => instance.destroy());
+      heading
+        .getAnimations({ subtree: true })
+        .forEach((animation) => animation.cancel());
     },
     { once: true },
   );

@@ -70,9 +70,7 @@ test("Husky and GitHub Actions use the same complete verification command", asyn
     "pnpm test:filenames",
     "pnpm test:hooks",
     "pnpm test:libraries",
-    "pnpm test:content",
-    "pnpm test:i18n",
-    "pnpm test:migration",
+    "pnpm test:portfolio",
     "pnpm test:pwa",
   ]);
 });

@@ -12,7 +12,7 @@
   white-space: nowrap;
   border-radius: 999px;
   corner-shape: round;
-  background: var(--muted);
+  isolation: isolate;
   vertical-align: baseline;
   cursor:
     url("/cursors/pointer.svg") 7 2,
@@ -61,7 +61,17 @@
   }
 }
 
-.morph-word:hover {
+.morph-surface {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  corner-shape: round;
+  transform-origin: left center;
+  background: var(--muted);
+  transition: background-color 150ms;
+}
+.morph-word:hover .morph-surface {
   background: var(--accent);
 }
 
@@ -189,5 +199,11 @@
     cursor:
       url("/cursors/not-allowed.svg") 5 5,
       not-allowed;
+  }
+}
+
+@media (max-width: 440px) {
+  .about-heading .morph-word.long-phrase {
+    font-size: min(1em, 6.15vw);
   }
 }

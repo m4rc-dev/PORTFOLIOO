@@ -7,52 +7,39 @@ export type SitePage = {
 };
 
 export const siteConfig = {
-  name: "Milind Kumar Mishra",
-  shortName: "Milind Mishra",
-  tagline: "Product engineer building AI-native interfaces",
+  name: "Marcelo Cagara",
+  shortName: "Marcelo Cagara",
+  tagline: "Full-stack developer",
   description:
-    "Product engineer building AI-native interfaces, product systems, and tools people return to.",
-  url: "https://milindmishra.com",
+    "Full-stack web development with React, Next.js, Node.js and PostgreSQL.",
+  url: "https://marcelocagara.vercel.app",
   language: "en",
   locale: "en_US",
   themeColor: "#0a0a0a",
-  defaultImage: "/og.png",
-  twitter: "@milindmishra_",
-  // Centralized identity — the single source of truth so author name,
-  // email, and location never drift between pages and structured data.
-  email: "hey@milindmishra.com",
+  defaultImage: "/marcelo.png",
+  twitter: undefined,
+  email: "marcelo.devxyz@gmail.com",
   location: {
-    city: "Bengaluru",
-    region: "Karnataka",
-    country: "India",
-    countryCode: "IN",
-    /** IANA timezone, used for availability windows and schema. */
-    timezone: "Asia/Kolkata",
-    /** Human-readable offset label for the homepage availability block. */
-    timezoneLabel: "IST (UTC+5:30)",
+    city: "Cebu City",
+    region: "",
+    country: "Philippines",
+    countryCode: "PH",
+    timezone: "Asia/Manila",
+    timezoneLabel: "PHT (UTC+8)",
   },
   currentRole: {
-    title: "Product Engineer",
-    company: "Merlin AI",
-    url: "https://www.getmerlin.in",
+    title: "Full-Stack Developer",
   },
   sameAs: [
-    "https://github.com/thatbeautifuldream",
-    "https://www.linkedin.com/in/mishramilind/",
-    "https://x.com/milindmishra_",
+    "https://github.com/m4rc-dev",
+    "https://www.linkedin.com/in/marcelo-cagara-7813a2430/",
+    "https://facebook.com/marcelo.cagara",
   ],
   alumniOf: [
     {
-      name: "Visvesvaraya Technological University",
-      url: "https://www.vtu.ac.in/",
-      area: "Electronics and Communication",
-      studyType: "Bachelor of Engineering",
-    },
-    {
-      name: "National Yang Ming Chiao Tung University",
-      url: "https://www.nycu.edu.tw/",
-      area: "Computer Software Engineering",
-      studyType: "Short Term Research Program",
+      name: "University of Cebu",
+      area: "Information Technology",
+      studyType: "Bachelor of Science",
     },
   ],
 } as const;
@@ -61,7 +48,7 @@ export const canvasCopy = {
   en: {
     title: "Canvas",
     description:
-      "Explore Milind Mishra's real interface components and localized variants on an interactive canvas.",
+      "Explore Marcelo Cagara's real interface components and localized variants on an interactive canvas.",
   },
   hi: {
     title: "कैनवास",
@@ -119,11 +106,11 @@ export const sitePages = [
 export const defaultKeywords = [
   "product engineer",
   "design engineer",
-  "AI interfaces",
+  "Web development",
   "frontend engineer",
   "React",
   "motion design",
-  "Milind Mishra",
+  "Marcelo Cagara",
 ];
 
 export function normalizePath(path: string) {
@@ -168,7 +155,6 @@ export function buildPersonRef(site?: URL | null) {
 
 export function buildPersonSchema(site?: URL | null) {
   const origin = getSiteOrigin(site);
-  const { city, region, country } = siteConfig.location;
 
   return {
     "@context": "https://schema.org",
@@ -176,48 +162,28 @@ export function buildPersonSchema(site?: URL | null) {
     "@id": `${origin}/#person`,
     name: siteConfig.name,
     alternateName: siteConfig.shortName,
-    givenName: "Milind",
-    familyName: "Mishra",
+    givenName: "Marcelo",
+    familyName: "Cagara",
     url: `${origin}/`,
     image: absoluteUrl(siteConfig.defaultImage, site),
     jobTitle: siteConfig.currentRole.title,
     description: siteConfig.description,
     email: `mailto:${siteConfig.email}`,
-    gender: "Male",
-    nationality: {
-      "@type": "Country",
-      name: country,
-    },
-    address: {
-      "@type": "PostalAddress",
-      addressLocality: city,
-      addressRegion: region,
-      addressCountry: country,
-    },
     knowsAbout: [
-      "Product engineering",
-      "AI-native interfaces",
-      "Design engineering",
+      "Full-stack development",
+      "REST APIs",
       "React",
       "TypeScript",
-      "Motion design",
-      "Design systems",
-    ],
-    knowsLanguage: [
-      { "@type": "Language", name: "English", alternateName: "en" },
-      { "@type": "Language", name: "Hindi", alternateName: "hi" },
+      "Python",
+      "PHP",
     ],
     alumniOf: siteConfig.alumniOf.map((school) => ({
       "@type": "EducationalOrganization",
       name: school.name,
-      url: school.url,
+
       department: { "@type": "Organization", name: school.area },
     })),
-    worksFor: {
-      "@type": "Organization",
-      name: siteConfig.currentRole.company,
-      url: siteConfig.currentRole.url,
-    },
+    homeLocation: { "@type": "City", name: siteConfig.location.city },
     sameAs: [...siteConfig.sameAs],
   };
 }

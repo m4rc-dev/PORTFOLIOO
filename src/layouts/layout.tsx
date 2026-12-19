@@ -1,7 +1,5 @@
 import SiteLink from "../components/site-link";
 import Footer from "../components/footer";
-import Analytics from "../components/analytics";
-import PostHog from "../components/posthog";
 import ClientEnhancement from "../components/client-enhancement";
 import { Icon, type ComponentProps } from "../lib/ui";
 import { buildPersonSchema, buildWebsiteSchema } from "../lib/seo";
@@ -69,8 +67,6 @@ export default async function Layout(props: ComponentProps) {
         <div className="grow">{props.children}</div>
         <Footer context={context} />
       </div>
-      <Analytics context={context} />
-      <PostHog context={context} />
       <ClientEnhancement kind="external-links" />
     </>
   );

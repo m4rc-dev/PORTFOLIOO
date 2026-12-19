@@ -241,8 +241,8 @@ test("zoom is cursor anchored and fit is bounded without rearranging content", (
   assert.ok((bounds.y + bounds.height) * fitted.scale + fitted.y <= 800 - 24);
 });
 
-test("Canvas is public with validated locales and a dedicated route", () => {
-  const entry = readFileSync("src/app/[locale]/canvas/page.tsx", "utf8");
+test("Canvas remains a private folder outside the public page registry", () => {
+  const entry = readFileSync("src/app/[locale]/_canvas/page.tsx", "utf8");
   assert.ok(!entry.includes("NODE_ENV"));
   assert.ok(
     entry.indexOf("notFound();") <

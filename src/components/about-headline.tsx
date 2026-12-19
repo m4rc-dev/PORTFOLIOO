@@ -16,15 +16,15 @@ export default async function View(props: ComponentProps & Props) {
       punctuation: locale === "en" ? "," : "",
       values: copy.subjects,
       label: copy.changeSubject,
-      icons: ["ri:layout-4-fill", "ri:apps-2-fill", "ri:lightbulb-flash-fill"],
-      colors: ["text-sky-500", "text-violet-500", "text-amber-500"],
+      icons: ["ri:layout-4-fill", "ri:server-line", "ri:stack-fill"],
+      colors: ["text-sky-500", "text-amber-500", "text-violet-500"],
     },
     {
       before: copy.between,
       punctuation: locale === "en" ? "," : "",
       values: copy.tools,
       label: copy.changeTool,
-      logos: ["react", "nextjs", "tanstack", "expo"],
+      logos: ["react", "nextjs", "python", "nodejs"],
     },
     {
       before: copy.after,
@@ -45,11 +45,21 @@ export default async function View(props: ComponentProps & Props) {
           <h1 className="about-heading max-w-[35ch] text-3xl font-medium tracking-tight sm:text-4xl">
             {groups.map((group) => (
               <Fragment key={group.label}>
-                {group.before}{" "}
+                {group.before
+                  .trim()
+                  .split(" ")
+                  .map((word, index) => (
+                    <Fragment key={index}>
+                      <span className="inline-block" data-flow-word>
+                        {word}
+                      </span>{" "}
+                    </Fragment>
+                  ))}
                 <span className="inline-flex items-baseline whitespace-nowrap">
                   <button
                     type="button"
                     className="morph-word"
+                    data-flow-word
                     data-morph-words={JSON.stringify(group.values)}
                     aria-label={`${group.label}: ${group.values[0]}`}
                     data-label={group.label}
@@ -62,7 +72,20 @@ export default async function View(props: ComponentProps & Props) {
                           data-morph-icon={index}
                           hidden={index !== 0}
                         >
-                          {group.logos ? (
+                          {group.logos &&
+                          (group.logos[index] === "python" ||
+                            group.logos[index] === "nodejs") ? (
+                            <img
+                              src={
+                                group.logos[index] === "nodejs"
+                                  ? "/icons/tech/nodejs.svg"
+                                  : "/icons/about/python.svg"
+                              }
+                              alt=""
+                              width="36"
+                              height="36"
+                            />
+                          ) : group.logos ? (
                             <>
                               <img
                                 src={`/icons/about/${group.logos[index]}-light.svg`}
@@ -88,9 +111,12 @@ export default async function View(props: ComponentProps & Props) {
                         </span>
                       ))}
                     </span>
-                    <span data-morph-text>{group.values[0]}</span>
+                    <span className="morph-surface" aria-hidden="true" />
+                    <span data-morph-text aria-hidden="true">
+                      {group.values[0]}
+                    </span>
                   </button>
-                  <span>{group.punctuation}</span>
+                  <span data-flow-word>{group.punctuation}</span>
                 </span>{" "}
               </Fragment>
             ))}
